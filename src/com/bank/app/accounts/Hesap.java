@@ -8,16 +8,17 @@ public class Hesap {
     double bakiye;
 
     Hesap(){
-    iban = Integer.toString(random.nextInt(900000000)+100000000);
+    iban = Integer.toString(random.nextInt(900000000)+100000000);//100000000den 999999999 kadar rastgele sayı oluşturup stringe dönüştürür
     }
-    public String getIban(){
+    public String getIban()//Sonuç olarak hesap iban ını döndürür
+    {
         return iban;
     }
     public double getBakiye()
     {
         return bakiye;
-    }
-    public void setBakiye(double miktar, char islem)
+    }//Sonuç olarak hesap bakiyesini döndürür
+    public void setBakiye(double miktar, char islem)//Yapılan işleme ve miktarına göre hesap bakiyesini değiştirir
     {
         if(islem=='-')
         { bakiye -= miktar;}

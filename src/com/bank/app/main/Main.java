@@ -30,7 +30,7 @@ public class Main {
         System.out.println(musteri.krediKartlari.get(1).getGuncelBorc());
         System.out.println(musteri.krediKartlari.get(0).getLimit());
         System.out.println(musteri.krediKartlari.get(1).getLimit());
-        musteri.krediKartlari.get(1).setGuncelBorc(50);
+        musteri.krediKartlari.get(1).setGuncelBorc(50,'+');
         System.out.println(musteri.krediKartlari.get(1).getKullanilabilirLimit());
         musteri.hesapSil(0);
         musteri.krediKartiSil(0);

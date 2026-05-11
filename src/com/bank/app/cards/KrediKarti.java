@@ -12,33 +12,36 @@ public class KrediKarti {
     double kullanilabilirLimit;
     public KrediKarti(double limit)
     {
-   kartNumarasi = Integer.toString(random.nextInt(900000000)+100000000);
+   kartNumarasi = Integer.toString(random.nextInt(900000000)+100000000);//100000000den 999999999 kadar rastgele sayı oluşturup stringe dönüştürür
     this.limit = limit;
     }
-    public String getKartNumarasi(){
+    public String getKartNumarasi()//sonuç olarak kart numarasını döndürür
+    {
         return kartNumarasi;
     }
 
-    public double getGuncelBorc() {
+    public double getGuncelBorc() //Sonuç olarak güncel borç miktarını döndürür
+    {
         return guncelBorc;
     }
-    public double getLimit() {
+    public double getLimit() //sonuç olarak kart limitini döndürür
+    {
         return limit;
     }
-    public double getKullanilabilirLimit(){
+    public double getKullanilabilirLimit()//kullanılabilir kart limitini hesaplar ve döndürür
+    {
         kullanilabilirLimit = limit - guncelBorc;
         return kullanilabilirLimit;
     }
-    public void setGuncelBorc(double guncelBorc) {
-         this.guncelBorc=guncelBorc;
-    }
-    public void setLimit(double limit) {
-        this.limit = limit;
-    }
-
-    void krediKartiBorcOdeme(Hesap odeyen, KrediKarti odenen, double miktar)
+    public void setGuncelBorc(double guncelBorc, char islem) //güncel borç miktarını değiştirir
     {
-        odeyen.setBakiye(miktar,'-');
-        odenen.guncelBorc -=miktar;
+        if (islem=='+')
+            this.guncelBorc+=guncelBorc;
+        else if (islem=='-')
+        this.guncelBorc-=guncelBorc;
+    }
+    public void setLimit(double limit)//kart limitini değiştirir
+    {
+        this.limit = limit;
     }
 }

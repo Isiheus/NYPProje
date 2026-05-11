@@ -8,7 +8,7 @@ import com.bank.app.cards.KrediKarti;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Musteri extends Kisi
+public class Musteri extends Kisi//Kisi sınıfıdan miras alır
 {
     Random random = new Random();
     String musteriNumarasi;
@@ -16,20 +16,21 @@ public class Musteri extends Kisi
     public ArrayList<KrediKarti> krediKartlari = new ArrayList<>();
 
 
-    public Musteri(String ad, String soyad, String email)
+    public Musteri(String ad, String soyad, String email)//Müşteri sınıfında nesne oluşturur
     {
-        super(ad, soyad, email);
-    musteriNumarasi = Integer.toString(random.nextInt(1000));
+        super(ad, soyad, email);//Miras aldığı Kisi sınıfının constructorını çağırır
+    musteriNumarasi = Integer.toString(random.nextInt(1000));//0-999 aralığında rastgele sayı oluşturup stringe dönüştürür
     }
 
-    public String getMusteriNumarasi() {
+    public String getMusteriNumarasi() //sonuç olarak müşteri numarasını döndürür
+    {
         return musteriNumarasi;
     }
     
 
-    public void hesapEkle(String hesapTuru)
+    public void hesapEkle(String hesapTuru)//Müşterinin hesaplar arraylistine yeni hesap oluşturup ekler
     {
-        if(hesapTuru=="vadesiz")
+        if(hesapTuru=="vadesiz")//oluşturulacak hesabın türünü belirler
         {
             Hesap yeniHesap = new VadesizHesap();
             hesaplar.add(yeniHesap);
@@ -44,32 +45,32 @@ public class Musteri extends Kisi
         else
         {System.out.println("Geçersiz hesap türü");}
     }
-   public void krediKartiEkle(double limit)
+   public void krediKartiEkle(double limit)//Müşterinin kredi kartı arraylistine kredi kartı ekler
     {
     KrediKarti kart = new KrediKarti(limit);
     krediKartlari.add(kart);
         System.out.println("Kart oluşturuldu.");
     }
-   public void hesapSil(int index)
+   public void hesapSil(int index)//Müşterinin indexi verilen hesabını siler
     {
         if (hesaplar.get(index).getBakiye()==0)
         {
             hesaplar.remove(index);
             System.out.println("Hesap silindi.");
         }
-        else
+        else//bakiyesi 0 değilse uyarı verir
         {
         System.out.println("Lütfen öncelikle bakiyenizi başka bir hesaba aktarınız.");
         }
     }
-    public void krediKartiSil(int index)
+    public void krediKartiSil(int index)//müşterinin indexi verilen kartını siler
     {
         if (krediKartlari.get(index).getGuncelBorc()==0)
         {
             krediKartlari.remove(index);
             System.out.println("Kart silindi.");
         }
-        else
+        else//borcu varsa uyarı verir
         {
             System.out.println("Lütfen öncelikle borç ödemesi yapınız");
         }
