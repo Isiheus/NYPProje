@@ -27,7 +27,7 @@ public class Main {
         musteri.krediKartlari.get(0).setLimit(5000);
         System.out.println("Para transferi öncesi göderen "+ musteri.hesaplar.get(0).getBakiye());
         System.out.println("Para transferi öncesi alan " + musteri.hesaplar.get(2).getBakiye());
-        if (musteri.hesaplar.get(0) instanceof VadesizHesap c) { // Hem kontrol eder hem 'c' isminde değişken oluşturur
+        if (musteri.hesaplar.get(0) instanceof VadesizHesap c) { // Hesabın doğru alt sınıftan olup olmadığını kontrol eder
             c.paraTransferi(musteri.hesaplar.get(2),c,500);
         }
         System.out.println("Para transferi sonrası gönderen " + musteri.hesaplar.get(0).getBakiye());
@@ -43,7 +43,7 @@ public class Main {
         System.out.println("1. Kart limiti " + musteri.krediKartlari.get(0).getLimit());
         System.out.println("2. Kart limiti " + musteri.krediKartlari.get(1).getLimit());
         System.out.println("2. Kart kullanılabilir limiti " + musteri.krediKartlari.get(1).getKullanilabilirLimit());
-        if (musteri.hesaplar.get(0) instanceof VadesizHesap c) { // Hem kontrol eder hem 'c' isminde değişken oluşturur
+        if (musteri.hesaplar.get(0) instanceof VadesizHesap c) { // Hesabın doğru alt sınıftan olup olmadığını kontrol eder
             c.krediKartiBorcOdeme(musteri.krediKartlari.get(1), 50);
         }
         System.out.println("Borç ödeme sonrası 2. Kart güncel borcu " + musteri.krediKartlari.get(1).getGuncelBorc());
@@ -52,7 +52,7 @@ public class Main {
         musteri.hesapSil(0);
         musteri.krediKartiSil(1);
         System.out.println("Para ekleme öncesi yatirim hesabi " + musteri.hesaplar.get(1).getBakiye());
-        if (musteri.hesaplar.get(1) instanceof YatirimHesabi c) { // Hem kontrol eder hem 'c' isminde değişken oluşturur
+        if (musteri.hesaplar.get(1) instanceof YatirimHesabi c) { // Hesabın doğru alt sınıftan olup olmadığını kontrol eder
             c.paraEkle(5000);
         }
         System.out.println("Para ekleme sonrası yatirim hesabi " + musteri.hesaplar.get(1).getBakiye());
@@ -60,7 +60,7 @@ public class Main {
         System.out.println("2. Hesabın türü " + musteri.hesaplar.get(1).getHesapTuru());
 
         System.out.println("Para çekme öncesi yatirim hesabi " + musteri.hesaplar.get(1).getBakiye());
-        if (musteri.hesaplar.get(1) instanceof YatirimHesabi c) { // Hem kontrol eder hem 'c' isminde değişken oluşturur
+        if (musteri.hesaplar.get(1) instanceof YatirimHesabi c) { // Hesabın doğru alt sınıftan olup olmadığını kontrol eder
             c.paraCek(5000);
         }
         System.out.println("Para çekme sonrası yatirim hesabi " + musteri.hesaplar.get(1).getBakiye());
