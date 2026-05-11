@@ -10,6 +10,9 @@ public class Hesap {
     Hesap(){
     iban = Integer.toString(random.nextInt(900000000)+100000000);
     }
+    public String getIban(){
+        return iban;
+    }
     public double getBakiye()
     {
         return bakiye;
@@ -21,4 +24,5 @@ public class Hesap {
         else if(islem=='+')
         { bakiye += miktar;}
     }
+
 }

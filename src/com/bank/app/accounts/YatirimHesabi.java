@@ -2,11 +2,14 @@ package com.bank.app.accounts;
 
 public class YatirimHesabi extends Hesap{
     String hesapTuru = "yatirim";
-    void paraEkle(double miktar){
+    public void paraEkle(double miktar){
         this.setBakiye(miktar,'+');
     }
-    void paraCek(double miktar)
+    public void paraCek(double miktar)
     {
         this.setBakiye(miktar,'-');
+    }
+    public String getHesapTuru() {
+        return hesapTuru;
     }
 }

@@ -12,12 +12,13 @@ public class Musteri extends Kisi
 {
     Random random = new Random();
     String musteriNumarasi;
-    ArrayList<Hesap> hesaplar = new ArrayList<>();
-    ArrayList<KrediKarti> krediKartlari = new ArrayList<>();
+   public ArrayList<Hesap> hesaplar = new ArrayList<>();
+    public ArrayList<KrediKarti> krediKartlari = new ArrayList<>();
 
 
-    Musteri()
+    public Musteri(String ad, String soyad, String email)
     {
+        super(ad, soyad, email);
     musteriNumarasi = Integer.toString(random.nextInt(1000));
     }
 
@@ -26,42 +27,47 @@ public class Musteri extends Kisi
     }
     
 
-    void hesapEkle(String hesapTuru)
+    public void hesapEkle(String hesapTuru)
     {
         if(hesapTuru=="vadesiz")
         {
             Hesap yeniHesap = new VadesizHesap();
             hesaplar.add(yeniHesap);
+            System.out.println("Vadesiz hesap oluşturuldu.");
         }
         else if(hesapTuru=="yatirim")
         {
-            Hesap yeniHesap = new YatirimHesabi();
+            YatirimHesabi yeniHesap = new YatirimHesabi();
             hesaplar.add(yeniHesap);
+            System.out.println("Yatırım hesabı oluşturuldu.");
         }
         else
         {System.out.println("Geçersiz hesap türü");}
     }
-    void krediKartiEkle()
+   public void krediKartiEkle(double limit)
     {
-    KrediKarti kart = new KrediKarti();
+    KrediKarti kart = new KrediKarti(limit);
     krediKartlari.add(kart);
+        System.out.println("Kart oluşturuldu.");
     }
-    void hesapSil(int index)
+   public void hesapSil(int index)
     {
         if (hesaplar.get(index).getBakiye()==0)
         {
-
+            hesaplar.remove(index);
+            System.out.println("Hesap silindi.");
         }
         else
         {
         System.out.println("Lütfen öncelikle bakiyenizi başka bir hesaba aktarınız.");
         }
     }
-    void krediKartiSil(int index)
+    public void krediKartiSil(int index)
     {
         if (krediKartlari.get(index).getGuncelBorc()==0)
         {
-
+            krediKartlari.remove(index);
+            System.out.println("Kart silindi.");
         }
         else
         {
