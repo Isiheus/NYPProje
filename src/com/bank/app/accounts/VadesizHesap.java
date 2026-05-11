@@ -7,7 +7,7 @@ public class VadesizHesap extends Hesap//Hesap sınıfıdan miras alır
     String hesapTuru = "vadesiz";
 
     public String getHesapTuru() //sonuç olarak hesap türünü döndürür
-   {
+    {
         return hesapTuru;
     }
 

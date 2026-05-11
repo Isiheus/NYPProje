@@ -25,5 +25,9 @@ public class Hesap {
         else if(islem=='+')
         { bakiye += miktar;}
     }
+    public String getHesapTuru() //fonksiyon overridelanamazsa geçersiz hesap türü döndürür
+    {
+        return "Geçersiz hesap";
+    }
 
 }

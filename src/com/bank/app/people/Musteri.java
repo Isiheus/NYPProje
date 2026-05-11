@@ -20,6 +20,7 @@ public class Musteri extends Kisi//Kisi sınıfıdan miras alır
     {
         super(ad, soyad, email);//Miras aldığı Kisi sınıfının constructorını çağırır
     musteriNumarasi = Integer.toString(random.nextInt(1000));//0-999 aralığında rastgele sayı oluşturup stringe dönüştürür
+        System.out.println(musteriNumarasi + " müşteri numaralı adı " +ad +" soyadı " + soyad +  " olan bir müşteri oluşturuldu" );
     }
 
     public String getMusteriNumarasi() //sonuç olarak müşteri numarasını döndürür
@@ -49,7 +50,7 @@ public class Musteri extends Kisi//Kisi sınıfıdan miras alır
     {
     KrediKarti kart = new KrediKarti(limit);
     krediKartlari.add(kart);
-        System.out.println("Kart oluşturuldu.");
+        System.out.println(limit + "TL limitli kart oluşturuldu.");
     }
    public void hesapSil(int index)//Müşterinin indexi verilen hesabını siler
     {
