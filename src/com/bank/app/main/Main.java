@@ -27,7 +27,7 @@ public class Main {
         musteri.krediKartlari.get(0).setLimit(5000);
         System.out.println("Para transferi öncesi göderen "+ musteri.hesaplar.get(0).getBakiye());
         System.out.println("Para transferi öncesi alan " + musteri.hesaplar.get(2).getBakiye());
-        if (musteri.hesaplar.get(0) instanceof VadesizHesap c) { // Hesabın doğru alt sınıftan olup olmadığını kontrol eder
+        if (musteri.hesaplar.get(0) instanceof VadesizHesap c) { //Hesabın doğru alt sınıftan olup olmadığını kontrol eder
             c.paraTransferi(musteri.hesaplar.get(2),c,500);
         }
         System.out.println("Para transferi sonrası gönderen " + musteri.hesaplar.get(0).getBakiye());
